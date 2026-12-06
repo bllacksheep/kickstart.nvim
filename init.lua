@@ -118,8 +118,6 @@ do
   -- Don't show the mode, since it's already in the status line
   vim.o.showmode = false
 
-  vim.o.termguicolors = true
-
   -- Sync clipboard between OS and Neovim.
   --  Schedule the setting after `UiEnter` because it can increase startup-time.
   --  Remove this option if you want your OS clipboard to remain independent.
@@ -569,12 +567,7 @@ do
     --     i = { ['<c-enter>'] = 'to_fuzzy_refine' },
     --   },
     -- },
-    pickers = {
-      find_files = {
-        hidden = true,
-        find_command = { 'rg', '--files', '--hidden', '--glob', '!**/.git/*' },
-      },
-    },
+    -- pickers = {}
     extensions = {
       ['ui-select'] = { require('telescope.themes').get_dropdown() },
     },
@@ -767,7 +760,7 @@ do
   --  See `:help lsp-config` for information about keys and how to configure
   ---@type table<string, vim.lsp.Config>
   local servers = {
-    clangd = {},
+    -- clangd = {},
     gopls = {},
     -- pyright = {},
     -- tsc = {},
@@ -838,18 +831,6 @@ do
   local ensure_installed = vim.tbl_keys(servers or {})
   vim.list_extend(ensure_installed, {
     -- You can add other tools here that you want Mason to install
-    'clang-format',
-    'clang-tidy',
-    'clangd',
-    'codelldb',
-    'cpplint',
-    'delve',
-    'golangci-lint',
-    'gopls',
-    'lua_ls',
-    'ruff',
-    'shellcheck',
-    'stylua',
   })
 
   require('mason-tool-installer').setup { ensure_installed = ensure_installed }
@@ -1060,10 +1041,10 @@ do
   --  Here are some example plugins that I've included in the Kickstart repository.
   --  Uncomment any of the lines below to enable them (you will need to restart nvim).
   --
-  -- require 'kickstart.plugins.debug'
-  -- require 'kickstart.plugins.indent_line'
-  -- require 'kickstart.plugins.lint'
-  -- require 'kickstart.plugins.autopairs'
+  require 'kickstart.plugins.debug'
+  require 'kickstart.plugins.indent_line'
+  require 'kickstart.plugins.lint'
+  require 'kickstart.plugins.autopairs'
   -- require 'kickstart.plugins.neo-tree'
 
   -- NOTE: You can add your own plugins, configuration, etc. in `lua/custom/plugins/*.lua`.

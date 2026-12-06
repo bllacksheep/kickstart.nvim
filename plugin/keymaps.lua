@@ -130,31 +130,4 @@ vim.keymap.set('n', '<leader>r', function()
       end)
       :wait()
   end
-
-  -- c
-  if vim.o.filetype == 'c' then
-    vim
-      .system({ 'gcc', s.current_pad_name .. '.c', '-g', '-o', s.current_pad_name }, { cwd = s.current_pad_workspace }, function(obj)
-        local cmd = ' - compile'
-        if obj.code == 0 then
-          local msg = (obj.stdout ~= '' and obj.stdout) or 'compiled with debug symbols'
-          Snacks.notify.info(msg, { timeout = 1000 * 5, title = title .. cmd, ft = 'text' })
-        else
-          Snacks.notify.error(obj.stderr or '', { timeout = 1000 * 10, title = title .. cmd, ft = 'text' })
-        end
-      end)
-      :wait()
-
-    vim
-      .system({ './' .. s.current_pad_name }, { cwd = s.current_pad_workspace }, function(obj)
-        local cmd = ' - exec'
-        if obj.code == 0 then
-          local msg = (obj.stdout ~= '' and obj.stdout) or 'nothing to do'
-          Snacks.notify.info(msg, { timeout = 1000 * 5, title = title .. cmd, ft = 'text' })
-        else
-          Snacks.notify.error(obj.stderr or '', { timeout = 1000 * 10, title = title .. cmd, ft = 'text' })
-        end
-      end)
-      :wait()
-  end
 end, { desc = '[R]un Scratchpad' })
