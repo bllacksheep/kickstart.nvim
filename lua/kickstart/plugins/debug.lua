@@ -96,22 +96,24 @@ require('dap-go').setup {
 }
 
 dap.adapters.codelldb = {
-  type = 'server',
-  port = '${port}',
-  executable = {
-    -- Change this to your path!
-    command = 'codelldb',
-    args = { '--port', '${port}' },
-  },
+  type = 'executable',
+  command = 'codelldb',
 }
 
 dap.configurations.c = {
   {
-    name = 'Launch file',
+    name = 'Launch C executable',
     type = 'codelldb',
     request = 'launch',
-    program = function() return vim.fn.input('Path to executable: ', vim.fn.getcwd() .. '/', 'file') end,
+    program = function()
+      return vim.fn.input(
+        'Path to executable: ',
+        vim.fn.getcwd() .. '/',
+        'file'
+      )
+    end,
     cwd = '${workspaceFolder}',
     stopOnEntry = false,
+    args = {},
   },
 }
